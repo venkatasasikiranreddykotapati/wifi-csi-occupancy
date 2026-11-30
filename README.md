@@ -43,14 +43,15 @@ The ESP-CSI reference firmware was ported from ESP-IDF v5 to v6
 
 ## Dataset
 
-| Environment | Description | Sessions |
-|---|---|---|
-| Bedroom | 16–19 m², furnished, laminate | 42 |
-| Kitchen | 15–25 m², appliances, laminate | 30 |
-| Classroom | 50–80 m², ~60 seats, laminate | 26 |
+| Environment | Description |
+|---|---|
+| Bedroom | 16–19 m², furnished, laminate |
+| Kitchen | 15–25 m², appliances, laminate |
+| Classroom | 50–80 m², ~60 seats, laminate |
 
-**~120 sessions · 4 occupancy classes (0–3 persons) · 4 subjects · multiple days ·
-~200 000 CSI packets.** Four representative recordings are included in `data_sample/`;
+
+**122 sessions · 4 occupancy classes (0–3 persons) · 4 subjects · multiple days ·
+204 621 CSI packets.** Four representative recordings are included in data_sample/;
 the full dataset is available on request.
 
 ---
@@ -64,12 +65,12 @@ both training and test sets) and **imbalance-robust metrics** with explicit majo
 
 | Task | Baseline | Best model | Balanced accuracy | ROC-AUC |
 |---|---|---|---|---|
-| Presence (0 vs 1+) | 50.0 % | SVM (RBF) | **86.2 % ± 4.4** | **96.2 % ± 2.6** |
+| Presence (0 vs 1+) | 50.0 % | SVM (RBF) | **86.2 % ± 4.4** | **96.2 % ± 2.1** (Random Forest) |
 | Occupancy level (0/1/2+) | 33.3 % | Random Forest | **67.1 % ± 9.3** | — |
 | Exact count (0–3) | 25.0 % | Random Forest | **52.4 % ± 6.8** | — |
 | Count within ±1 person | — | Random Forest | **84.3 %** | — |
 
-All results significant against baseline (p = 0.0001 – 0.011).
+All results exceed their baselines; significant at p < 0.05 except SVM presence detection (p = 0.0502).
 
 ### Generalisation
 
@@ -107,7 +108,7 @@ All results significant against baseline (p = 0.0001 – 0.011).
 ## Repository structure
 
 ```
-code/          Python pipeline: logging, features, ML, evaluation, figures
+code/          Python pipeline: logging, features, ML, evaluation, figures, live inference (csi_live3.py), benchmark (csi_benchmark.py)
 firmware/      Ported ESP-CSI application code (TX and RX)
 figures/       Thesis figures (PNG + PDF, 300 dpi)
 docs/          Full result logs and data-collection campaign log
@@ -135,12 +136,19 @@ Data acquisition (requires hardware):
 python code/csi_logger.py --port COM8 --baud 921600 --label 0 --duration 60 --tag room1 --note "empty"
 ```
 
+Live occupancy estimation on the Raspberry Pi (requires hardware and a trained model):
+
+```bash
+python code/train_model.py
+python code/csi_live3.py
+```
+
 ---
 
 ## Author
 
 Venkata Sasi Kiran Reddy Kotapati
-M.Sc. Electrical and Microsystems Engineering, OTH Regensburg, 2026
+M.Eng. Electrical and Microsystems Engineering, OTH Regensburg, 2026
 
 ## Acknowledgements
 
